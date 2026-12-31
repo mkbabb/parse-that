@@ -33,10 +33,7 @@ jobs:
               with:
                   node-version: 24
                   registry-url: "https://registry.npmjs.org"
-            # npm trusted publishing (OIDC) needs npm >= 11.5. Until a trusted
-            # publisher is registered for this package + release-npm.yml, the
-            # publish authenticates with NODE_AUTH_TOKEN; once that trust is
-            # verified (npm trust list) the token is removed.
+            # npm trusted publishing (OIDC) needs npm >= 11.5.1, and no token.
             - name: npm for trusted publishing
               run: npm install -g npm@11.12.1
             - run: npm ci
@@ -66,5 +63,3 @@ jobs:
                   echo "CHANGELOG.md carries ${version}"
             - name: publish with provenance
               run: npm publish --provenance --access public
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
