@@ -2,6 +2,10 @@
 
 All notable changes to `@mkbabb/parse-that` are recorded here.
 
+## 2.0.1 — built and signed on GitHub — 2026-12-31
+
+The package now names its repository, and npm shows where each release was built. Nothing in the code changed.
+
 ## 2.0.0 — first publication: a general parsing library with four core cures (value.js Tranche X, X.P.W7) — 2026-09-23
 
 The first 2.x published to npm. It is the net of everything below: the `./css` seam that the
